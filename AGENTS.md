@@ -1,0 +1,12 @@
+# Palisade Sentry firmware
+- Target: ESP32-S3-DevKitC-1, WROOM-2-N32R16V, Adafruit Sharp Memory LCD #4694 (400x240).
+- Arduino C++ with PlatformIO. Keep board pins in BoardConfig.h; avoid GPIO35–37 (octal memory).
+- Keep SPI, framebuffer operations and UI rendering owned by one display task/loop.
+- Refresh every 500 ms even with unchanged content (software VCOM). Never block display service on Wi-Fi or API calls.
+- Future networking belongs to an independent worker with bounded HTTP timeouts; publish synchronized immutable snapshots or use a queue. Do not disable TLS certificate validation.
+- Never equate absent gateway data with "linking". Model connected, disconnected, linking, disabled, unknown, stale separately only when evidence supports them.
+- Mock values must be clearly marked DEMO. Distinguish device health from hotspot health.
+- Keep four-mode navigation and A/B paging; preserve serial controls for hardware tests.
+- Preserve monochrome high-contrast 400x240 layouts; verify text and page limits with actual fonts.
+- Do not commit credentials. Retain UTC timestamps and apply configured timezone on device.
+- Run host state tests and PlatformIO build before reporting completion; report unavailable tests accurately.
